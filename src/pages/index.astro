@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ProductImage from '../components/ProductImage.astro';
+import BotpressPlaceholder from '../components/BotpressPlaceholder.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { siteConfig } from '../config/site';
+
+const enquiryHref = siteConfig.sharedFormUrl ?? '#enquire';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="main-content">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">A more personal way to discover scent.</h1>
+          <p class="hero-intro">Discover perfume oils and sprays from Scent Avenue, on Airport Road in Benin City.</p>
+          <a class="button" href={enquiryHref}>Enquire / Book <span aria-hidden="true">↗</span></a>
+          <p class="hero-location">Airport Road, Benin City, Nigeria</p>
+        </div>
+        <ProductImage
+          src="/images/hero.webp"
+          alt="AI-generated illustrative scene of fragrance spray bottles arranged in warm amber light; not a photograph of confirmed Scent Avenue stock."
+          disclosure="AI-generated illustrative hero image"
+          variant="hero"
+          loading="eager"
+        />
+      </div>
+    </section>
+
+    <section class="about section-shell section-light" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <p class="eyebrow">A considered introduction</p>
+        <div>
+          <h2 id="about-title">Welcome to Scent Avenue.</h2>
+          <p class="lead">A perfume and body oils business in Benin City.</p>
+          <p>Get in touch to ask about the range and find the right next step for your order.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="families section-shell" id="scent-families" aria-labelledby="families-title">
+      <div class="container">
+        <div class="section-heading section-heading-split">
+          <div><h2 id="families-title">Explore scent families.</h2></div>
+          <p>A simple guide to fragrance families. Examples are educational and do not indicate current products.</p>
+        </div>
+        <div class="family-list">
+          <article class="family-item"><span class="family-index">01</span><h3>Floral</h3><p>A family often associated with flower-like character.</p></article>
+          <article class="family-item"><span class="family-index">02</span><h3>Fresh</h3><p>A broad family associated with a clean, bright impression.</p></article>
+          <article class="family-item"><span class="family-index">03</span><h3>Woody</h3><p>A broad family associated with wood-like character.</p></article>
+          <article class="family-item"><span class="family-index">04</span><h3>Amber</h3><p>A broad fragrance family with a warm character.</p></article>
+        </div>
+        <p class="family-note">These are general family descriptions, not scent notes or a list of Scent Avenue products.</p>
+      </div>
+    </section>
+
+    <section class="collection section-shell section-light" id="collection" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="section-heading section-heading-split">
+          <div><h2 id="collection-title">Find your format.</h2></div>
+          <p>Explore the two product types offered by Scent Avenue.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-feature">
+            <ProductImage src="/images/perfume-oils.webp" alt="AI-generated illustration of an amber perfume oil bottle and dropper in warm light; not confirmed Scent Avenue packaging or stock." disclosure="AI-generated illustration · not actual stock" variant="oil" />
+            <div class="product-copy"><h3>Perfume oils</h3><p>Ask the team about the current selection.</p><a class="text-link" href={enquiryHref}>Ask about perfume oils <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="product-feature">
+            <ProductImage src="/images/perfume-sprays.webp" alt="AI-generated illustration of perfume spray bottles in warm light; not confirmed Scent Avenue packaging or stock." disclosure="AI-generated illustration · not actual stock" variant="spray" />
+            <div class="product-copy"><h3>Perfume sprays</h3><p>Ask the team about the current selection.</p><a class="text-link" href={enquiryHref}>Ask about perfume sprays <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gift section-shell" id="gift-box" aria-labelledby="gift-title">
+      <div class="container gift-grid">
+        <div class="gift-copy"><p class="eyebrow">Monthly couples’ gift box</p><h2 id="gift-title">A considered gift for two.</h2><p>Enquire for this month’s box details and how to order.</p><a class="button button-gold" href={enquiryHref}>Ask about the gift box <span aria-hidden="true">↗</span></a></div>
+        <ProductImage src="/images/gift-box.webp" alt="AI-generated illustration of a dark gift box with a gold ribbon and two fragrance bottles; packaging and box contents are not confirmed." disclosure="AI-generated illustration · packaging not confirmed" variant="gift" />
+      </div>
+    </section>
+
+    <section class="ordering section-shell section-light" id="how-to-order" aria-labelledby="ordering-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="ordering-title">How to order.</h2><p>Simple, personal and confirmed with the team.</p></div>
+        <ol class="order-steps">
+          <li><span>01</span><h3>Explore</h3><p>Browse the formats and general scent-family guide.</p></li>
+          <li><span>02</span><h3>Enquire</h3><p>Use the group form when its link is provided.</p></li>
+          <li><span>03</span><h3>Confirm</h3><p>Speak with the team to confirm product and order details.</p></li>
+        </ol>
+        <p class="human-route">Bulk-order enquiries and complaints should be handled directly by a human team member.</p>
+      </div>
+    </section>
+
+    <section class="location section-shell" id="location" aria-labelledby="location-title">
+      <div class="container location-grid">
+        <div><p class="eyebrow">Visit Scent Avenue</p><h2 id="location-title">Benin City.</h2><p>Airport Road, Benin City, Nigeria</p></div>
+        <a class="button" href={enquiryHref}>Enquire / Book <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="enquire section-shell section-light" id="enquire" aria-labelledby="enquire-title">
+      <div class="container enquire-inner">
+        <p class="eyebrow">Start a conversation</p>
+        <h2 id="enquire-title">Enquire with Scent Avenue.</h2>
+        <p>The group’s shared enquiry form will be connected here when its URL is provided.</p>
+        <div class="integration-placeholder" role="status">Shared form URL · awaiting confirmation</div>
+      </div>
+    </section>
+
+    <div class="container chatbot-container"><BotpressPlaceholder /></div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

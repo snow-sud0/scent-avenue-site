@@ -1,0 +1,31 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  disclosure?: string;
+  variant?: 'hero' | 'oil' | 'spray' | 'gift';
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  src,
+  alt,
+  disclosure = 'AI-generated illustrative image',
+  variant = 'hero',
+  loading = 'lazy',
+} = Astro.props;
+---
+
+<figure class:list={['section-image', `section-image-${variant}`]}>
+  <img
+    class="section-image-photo"
+    src={src}
+    alt={alt}
+    width="1800"
+    height="1005"
+    loading={loading}
+    decoding="async"
+    fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+  />
+  <figcaption class="image-disclosure">{disclosure}</figcaption>
+</figure>

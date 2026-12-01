@@ -1,0 +1,51 @@
+---
+import { siteConfig } from '../config/site';
+
+const enquiryHref = siteConfig.sharedFormUrl ?? '#enquire';
+---
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top" aria-label="Scent Avenue home">Scent Avenue</a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Open navigation menu"
+    >
+      <span class="menu-lines" aria-hidden="true"></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#scent-families">Scent families</a>
+      <a href="#collection">Products</a>
+      <a href="#gift-box">Gift box</a>
+      <a href="#location">Location</a>
+      <a class="button button-small" href={enquiryHref}>Enquire / Book</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#primary-navigation');
+
+  if (toggle && navigation) {
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      navigation.dataset.open = String(!isOpen);
+    });
+
+    navigation.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a') && window.matchMedia('(max-width: 760px)').matches) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        navigation.dataset.open = 'false';
+      }
+    });
+  }
+</script>
